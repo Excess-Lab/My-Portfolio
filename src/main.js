@@ -226,7 +226,7 @@ function renderContactModal() {
   }).join('');
 
   return `
-    <div id="contact-modal" class="modal-backdrop" data-open="false" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
+    <div id="contact-modal" class="modal-backdrop" data-open="false" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true" inert>
       <div class="modal-panel">
         <div class="mb-2 flex items-center justify-between px-2.5">
           <h2 id="contact-modal-title" class="text-sm font-normal leading-6 text-primary-90">
@@ -378,6 +378,7 @@ function bindEvents() {
     if (!modal) return;
     modal.dataset.open = open ? 'true' : 'false';
     modal.setAttribute('aria-hidden', open ? 'false' : 'true');
+    modal.inert = !open;
     if (open) {
       closeBtn?.focus();
     } else {

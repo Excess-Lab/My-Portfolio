@@ -1,11 +1,22 @@
 # Makar Kabanov (Макар Кабанов) — Middle Product Designer
 
-> Official portfolio: https://makark.ru/
-> Contact: kabanov.makap@ya.ru | Telegram: https://t.me/KabanovMakap
+> Middle Product Designer specializing in thoughtful AI integration into digital products, UI/UX design, visual systems, and interactive code prototypes. Former Sber intern, creator of Glassy and `<notes>`, and Rosmolodezh grant winner.
 
-## Summary
+Makar Kabanov works end-to-end from user research and product concept to polished interfaces and shipped working software, combining product thinking, design engineering, and hands-on AI workflows.
 
-Makar Kabanov (Макар Кабанов) is a Middle Product Designer specializing in thoughtful AI integration into digital products, UI/UX design, visual systems, and interactive code prototypes. He works end-to-end — from user research and product concept to polished interfaces and shipped working software. Known for combining strong product thinking, design engineering, and hands-on AI workflows.
+## Products
+
+- [Glassy](https://glass.makark.ru/docs/): Open-source WebGL2 refractive liquid glass web component for modern web interfaces.
+- [<notes>](https://notes.makark.ru/en/): Local-first markdown notes application with built-in voice dictation, task management, and MCP integration.
+
+## Profiles & Contact
+
+- [Portfolio](https://makark.ru/): Official portfolio of Makar Kabanov with interactive 3D showcase, products, and case studies.
+- [GitHub](https://github.com/sharyzadizain): Open-source projects, design engineering experiments, and interactive prototypes.
+- [Telegram](https://t.me/KabanovMakap): Direct contact with Makar Kabanov (@KabanovMakap).
+- [T—J](https://t-j.ru/user3342414/#article): Articles and publications on Tinkoff Journal.
+- [vc.ru](https://vc.ru/id6031405): Product design articles and case writeups on vc.ru.
+- [Email](mailto:kabanov.makap@ya.ru): Direct email contact (kabanov.makap@ya.ru).
 
 ## Experience
 
@@ -13,12 +24,7 @@ Makar Kabanov (Макар Кабанов) is a Middle Product Designer specializ
 - **Independent Products & Team Lead (2023–present):** Leading design and development of own and commercial digital products, user flows, design systems, visual identities, product research, and hackathon projects.
 - **Aiva Marketing Studio — Designer (2023):** Created UI concepts, digital product interfaces, presentations, and motion graphics in Figma, Photoshop, and After Effects.
 
-## Shipped Products
-
-- **Glassy** (https://glass.makark.ru/docs/): Open-source WebGL2 refractive liquid glass web component for modern web interfaces.
-- **<notes>** (https://notes.makark.ru/en/): Local-first markdown notes application with built-in voice dictation, task management, and MCP (Model Context Protocol) support.
-
-## Selected Product Design Case Studies
+## Selected Case Studies
 
 - **Edinstvo (Единство, 2026):** Collaborative team workspace with deeply integrated AI tools.
 - **Drinkit Taste Profile (2026):** Personalized coffee recommendation system and taste profile concept adapting to user ratings, habits, and flavor preferences.
@@ -40,13 +46,3 @@ Makar Kabanov (Макар Кабанов) is a Middle Product Designer specializ
 - **Product & Design:** Product Design, UI/UX Design, AI Product Integration, UX Research, Product Analytics, Prototyping, Design Systems, Brand Systems, Motion Design, VR Interfaces.
 - **Engineering & AI:** Interactive Code Prototypes, WebGL/Three.js, AI-assisted workflows, MCP, GitHub.
 - **Tools:** Figma, FigJam, Adobe Photoshop, Adobe After Effects, Claude/Codex, GitHub.
-
-## Official Profiles
-
-- Portfolio: https://makark.ru/
-- GitHub: https://github.com/sharyzadizain
-- Telegram: https://t.me/KabanovMakap
-- T—J (Tinkoff Journal): https://t-j.ru/user3342414/#article
-- vc.ru: https://vc.ru/id6031405
-- Glassy Docs: https://glass.makark.ru/docs/
-- <notes>: https://notes.makark.ru/en/

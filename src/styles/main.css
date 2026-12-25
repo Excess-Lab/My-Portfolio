@@ -326,12 +326,14 @@ html.light .theme-dark-only {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 160ms ease;
+  transition: opacity 160ms ease, visibility 160ms ease;
 }
 
 .modal-backdrop[data-open="true"] {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
