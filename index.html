@@ -1,78 +1,133 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>макар кабанов — продуктовый дизайнер</title>
-    <meta name="description" content="Портфолио продуктового дизайнера Макара Кабанова." />
-    <meta name="theme-color" content="#e7e7e7" />
+    <meta name="google-site-verification" content="LPvk6OahlUw9GNZasLQtcHLn990oZW30fWNNgVdtgZA" />
+
+    <title>Makar Kabanov — Product Designer</title>
+    <meta
+      name="description"
+      content="Makar Kabanov — Middle product designer focused on thoughtful AI integration, interfaces, and interactive code prototypes. Creator of Glassy and notes."
+    />
+    <meta
+      name="keywords"
+      content="Makar Kabanov, Макар Кабанов, Product Designer, UI/UX Designer, AI Product Design, Design Systems, Interactive Prototypes, Glassy, makark.ru"
+    />
+    <meta name="author" content="Makar Kabanov" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://makark.ru/" />
+
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="макар кабанов — продуктовый дизайнер" />
-    <meta property="og:description" content="Портфолио продуктового дизайнера Макара Кабанова." />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Martian+Mono:wght@400&display=swap"
-      rel="stylesheet"
+    <meta property="og:site_name" content="Makar Kabanov" />
+    <meta property="og:url" content="https://makark.ru/" />
+    <meta property="og:title" content="Makar Kabanov — Product Designer" />
+    <meta
+      property="og:description"
+      content="Middle product designer focused on thoughtful AI integration, interfaces, and interactive code prototypes."
     />
+    <meta property="og:image" content="https://makark.ru/apple-touch-icon.png" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Makar Kabanov — Product Designer" />
+    <meta
+      name="twitter:description"
+      content="Middle product designer focused on thoughtful AI integration, interfaces, and interactive code prototypes."
+    />
+    <meta name="twitter:image" content="https://makark.ru/apple-touch-icon.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://makark.ru/#website",
+            "url": "https://makark.ru/",
+            "name": "Makar Kabanov — Product Designer",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://makark.ru/#person",
+            "name": "Makar Kabanov",
+            "alternateName": "Макар Кабанов",
+            "url": "https://makark.ru/",
+            "image": "https://makark.ru/apple-touch-icon.png",
+            "email": "mailto:kabanov.makap@ya.ru",
+            "jobTitle": "Middle Product Designer",
+            "description": "Middle product designer focused on thoughtful AI integration, interfaces, and interactive code prototypes.",
+            "knowsAbout": [
+              "Product Design",
+              "UI/UX Design",
+              "AI Product Integration",
+              "Design Systems",
+              "Interactive Prototyping"
+            ],
+            "sameAs": [
+              "https://t.me/KabanovMakap",
+              "https://t-j.ru/user3342414/#article",
+              "https://vc.ru/id6031405",
+              "https://glass.makark.ru/docs/",
+              "https://notes.makark.ru/en/"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(theme);
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#111111' : '#FDFDFC');
+        } catch (_) {}
+      })();
+    </script>
   </head>
-  <body>
-    <!-- Фильтр «разрушенного» текста. Турбулентный шум смещает контур глифа:
-         baseFrequency задаёт размер зерна, scale — глубину съедания края.
-         Живёт в разметке, а не в компоненте, чтобы им мог пользоваться любой
-         текст на любой секции сайта. -->
-    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-      <!-- Рваный морф: тем же турбулентным шумом, что рвёт края букв, но с
-           крупным смещением — новый экран собирается из разорванного изображения.
-           Величину смещения (scale) анимирует main.js. -->
-      <filter id="morph-tear">
-        <feTurbulence
-          id="morph-tear-noise"
-          type="fractalNoise"
-          baseFrequency="0.006 0.03"
-          numOctaves="2"
-          result="noise"
-        />
-        <feDisplacementMap
-          id="morph-tear-map"
-          in="SourceGraphic"
-          in2="noise"
-          scale="0"
-          xChannelSelector="R"
-          yChannelSelector="G"
-          result="torn"
-        />
-        <feGaussianBlur id="morph-tear-blur" in="torn" stdDeviation="0" />
-      </filter>
-
-      <filter id="rough-text">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
-
-    <!-- Распад заставки: шум превращается в маску, порог которой уводит JS —
-         полосы осыпаются крупой, а не гаснут целиком. -->
-    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-      <filter id="loader-dissolve">
-        <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="1" result="noise" />
-        <feComponentTransfer in="noise" result="mask">
-          <feFuncA id="loader-dissolve-a" type="linear" slope="6" intercept="0" />
-        </feComponentTransfer>
-        <feComposite in="SourceGraphic" in2="mask" operator="in" />
-      </filter>
-    </svg>
-
-    <loading-screen></loading-screen>
-    <!-- Первый экран с постером «дело №1» пока отключён: сайт открывается
-         сразу на главной. Вернуть — раскомментировать строку. -->
-    <!-- <hero-tear></hero-tear> -->
-
-    <!-- Основной сайт: экраны на весь вьюпорт, скролла между ними нет. -->
-    <main id="site" hidden class="relative h-[100svh] w-full bg-canvas"></main>
-
+  <body class="antialiased">
+    <div id="app">
+      <main>
+        <h1>Makar Kabanov — Product Designer</h1>
+        <p>
+          Middle product designer focused on thoughtful AI integration, interfaces, and interactive
+          code prototypes.
+        </p>
+        <p>
+          Interned as a Product Designer at Sber, building an internal gamified team product.
+          Shipping independent AI products since 2023, previously at Aiva Studio.
+        </p>
+        <section>
+          <h2>Products</h2>
+          <ul>
+            <li>
+              <a href="https://glass.makark.ru/docs/">Glassy</a> — WebGL2 refractive liquid glass
+              web component
+            </li>
+            <li>
+              <a href="https://notes.makark.ru/en/">&lt;notes&gt;</a> — Local-first markdown notes,
+              voice dictation, tasks &amp; MCP
+            </li>
+          </ul>
+        </section>
+        <footer>
+          <a href="mailto:kabanov.makap@ya.ru">kabanov.makap@ya.ru</a>
+          <a href="https://t.me/KabanovMakap">Telegram</a>
+          <a href="https://t-j.ru/user3342414/#article">T—J</a>
+          <a href="https://vc.ru/id6031405">vc.ru</a>
+        </footer>
+      </main>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

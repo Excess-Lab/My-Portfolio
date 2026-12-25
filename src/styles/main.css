@@ -1,161 +1,295 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-/* Дизайн свёрстан в PT Astra Serif. Она не раздаётся с CDN, поэтому пока
-   подключена PT Serif (тот же исходник, поддерживает кириллицу и сербский).
-   Чтобы поставить настоящую: положи файлы в public/fonts/ и раскомментируй
-   @font-face ниже — остальной код трогать не нужно, всё завязано на var(--font-serif). */
-/*
 @font-face {
-  font-family: 'PT Astra Serif';
-  src: url('/fonts/PTAstraSerif-Regular.woff2') format('woff2');
+  font-family: 'Martian Grotesk';
+  src: url('../assets/fonts/MartianGrotesk-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-}
-@font-face {
-  font-family: 'PT Astra Serif';
-  src: url('/fonts/PTAstraSerif-Italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'PT Astra Serif';
-  src: url('/fonts/PTAstraSerif-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-*/
-
-@theme {
-  --font-serif: 'PT Astra Serif', 'PT Serif', Georgia, 'Times New Roman', serif;
-  --color-canvas: #e7e7e7;
-  --color-ink: #000000;
-  --color-paper: #ffffff;
 }
 
 :root {
-  /* Сцена = кадр с фотографией (1086×1080 в макете). Всё внутри позиционируется
-     в процентах от неё, поэтому постер держится в руках на любом экране. */
-  --stage-ratio: 1.005556;
-  /* Кадр всегда во всю высоту экрана, бока обрезаются. На вертикальном телефоне
-     это срезает плечи, зато не остаётся пустого холста, а постер с хлястиком
-     оказываются крупно и по центру: они лежат на 37–67% ширины кадра, то есть
-     внутри видимой середины при любом разумном соотношении сторон. */
-  --stage-h: 100svh;
-  --stage-w: calc(var(--stage-h) * var(--stage-ratio));
-  /* Базовая единица типографики: 30px при высоте кадра 1080px. */
-  --tx: calc(var(--stage-h) / 1080);
+  --background: 60 20% 99.02%;
+  --primary: 0 0% 6.67%;
+  --card-radius: 12px;
+  --font-sans: 'Martian Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-html,
-body {
+html.dark {
+  --background: 0 0% 6.67%;
+  --primary: 60 20% 99.02%;
+}
+
+html.light {
+  --background: 60 20% 99.02%;
+  --primary: 0 0% 6.67%;
+}
+
+@layer base {
+  html {
+    background-color: hsl(var(--background));
+    color: hsl(var(--primary) / 0.9);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.07em;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-wrap: pretty;
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: hsl(var(--background));
+    color: hsl(var(--primary) / 0.9);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.8);
+    color: hsl(var(--background));
+  }
+}
+
+.text-primary-90 {
+  color: hsl(var(--primary) / 0.9);
+}
+
+.text-primary-60 {
+  color: hsl(var(--primary) / 0.6);
+}
+
+.text-primary-40 {
+  color: hsl(var(--primary) / 0.42);
+}
+
+.text-primary-25 {
+  color: hsl(var(--primary) / 0.25);
+}
+
+.border-primary-5 {
+  border-color: hsl(var(--primary) / 0.08);
+}
+
+.border-primary-10 {
+  border-color: hsl(var(--primary) / 0.14);
+}
+
+.bg-primary-3 {
+  background-color: hsl(var(--primary) / 0.03);
+}
+
+.bg-primary-5 {
+  background-color: hsl(var(--primary) / 0.05);
+}
+
+.hover-surface {
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.hover-surface:hover {
+  background-color: hsl(var(--primary) / 0.06);
+}
+
+.btn-metal {
+  position: relative;
+  isolation: isolate;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f5f5f7 0%, #d9dbe0 100%);
+  color: rgba(28, 30, 35, 0.72);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.88),
+    0 -0.75px 0.6px rgba(0, 0, 0, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 2px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 200ms cubic-bezier(0.19, 1, 0.22, 1), box-shadow 200ms ease, color 200ms ease;
+}
+
+.btn-metal > :not(.metal-ring-canvas):not(.metal-halo) {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-metal:hover {
+  color: rgba(20, 22, 26, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 6px 22px rgba(255, 255, 255, 0.16);
+}
+
+.btn-metal:active {
+  transform: scale(0.982);
+}
+
+.metal-ring-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
 }
 
-body {
-  margin: 0;
-  background: var(--color-canvas);
-  color: var(--color-ink);
-  font-family: var(--font-serif);
+.metal-halo {
+  position: absolute;
+  inset: -8px;
+  border-radius: 16px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--hx, 50%) var(--hy, 50%),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0) 65%
+  );
+  filter: blur(10px);
+  opacity: 0.45;
+  transition: opacity 250ms ease;
+}
+
+.btn-metal:hover .metal-halo {
+  opacity: 0.85;
+}
+
+html.light .metal-halo {
+  display: none;
+}
+
+html.light .btn-metal {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.icon-btn {
+  border: 1px solid hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary) / 0.85);
+  background-color: transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.icon-btn:hover {
+  background-color: hsl(var(--primary) / 0.06);
+  border-color: hsl(var(--primary) / 0.2);
+}
+
+.photo-frame {
+  border-radius: 16px;
+  border: none;
+  background-color: #ffffff;
   overflow: hidden;
-  overscroll-behavior: none;
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* «Разрушенный» текст: края глифов изъедены, как при плохой печати. Делается
-   SVG-фильтром — турбулентный шум смещает контур буквы на доли пикселя. Класс
-   вешается на текстовые блоки, а не на body, иначе под фильтр попала бы
-   фотография и всё остальное. */
-.rough {
-  filter: url('#rough-text');
-}
-
-/* Фильтр — растровая операция, на слабых машинах она дорога. Уважаем настройку
-   пользователя: отключил анимации — значит и лишние эффекты не нужны. */
-@media (prefers-reduced-motion: reduce) {
-  .rough {
-    filter: none;
-  }
-}
-
-/* Солнечно: не лучи, а мягкая засветка из-за верхнего края — как пересвет на
-   плёнке. Клинья лучей едва угадываются под сильным размытием и не мешают
-   читать текст. Очень медленно «дышит». */
-.wx-sun {
-  position: absolute;
-  left: 50%;
-  top: -60vmin;
-  width: 150vmax;
-  height: 150vmax;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(closest-side, rgba(255, 255, 255, 0.9), transparent 70%),
-    repeating-conic-gradient(
-      from 200deg,
-      rgba(255, 255, 255, 0.55) 0deg 3deg,
-      transparent 3deg 11deg
-    );
-  filter: blur(38px);
-  mask-image: radial-gradient(closest-side, #000 10%, transparent 72%);
-  animation: wx-breathe 26s ease-in-out infinite alternate;
-}
-
-@keyframes wx-breathe {
-  to {
-    opacity: 0.55;
-    transform: translateX(-50%) scale(1.06);
-  }
-}
-
-/* Небо рисуется на канвасе в низком разрешении — растягиваем и слегка
-   размываем: апскейл даёт ту мягкость, которой у чётких фигур не бывает. */
-.wx-sky {
-  filter: blur(2px);
-}
-
-/* Кадры шлейфа за курсором. mix-blend-mode: multiply — портрет ложится на
-   холст как оттиск, а не как наклейка с белым ореолом. */
-.cursor-trail__face {
-  position: absolute;
-  height: auto;
-  mix-blend-mode: multiply;
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wx-sun {
-    animation: none;
-  }
-}
-
-/* Хлястик тянут пальцем — браузер не должен параллельно скроллить страницу. */
-[data-drag-handle] {
-  touch-action: none;
   cursor: grab;
+  touch-action: none;
 }
 
-[data-drag-handle]:active {
+html.light .photo-frame {
+  background-color: transparent;
+}
+
+.photo-frame[data-dragging="true"] {
   cursor: grabbing;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+.project-media {
+  border-radius: var(--card-radius);
+  border: 1px solid hsl(var(--primary) / 0.08);
+  background-color: hsl(var(--primary) / 0.035);
+  overflow: hidden;
 }
 
-/* Канвас распада на время перехода лежит поверх всего сайта: рой садится на
-   проступающий раздел и гаснет последним. z-index выше меню — иначе частицы
-   ныряли бы под навигацию на подлёте к ней. */
-.atomize-canvas {
+.project-media > img,
+.project-media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--card-radius) - 1px);
+  transition: transform 350ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+a.feed-card:hover .project-media > img,
+a.feed-card:hover .project-media > video {
+  transform: scale(1.015);
+}
+
+.solution-item {
+  border-radius: 12px;
+  padding: 10px;
+  margin: -10px;
+  transition: background-color 150ms ease;
+}
+
+a.solution-item:hover {
+  background-color: hsl(var(--primary) / 0.05);
+}
+
+html.dark .theme-light-only {
+  display: none;
+}
+
+html.light .theme-dark-only {
+  display: none;
+}
+
+.footer-link {
+  color: hsl(var(--primary) / 0.42);
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary) / 0.2);
+  text-underline-offset: 3px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.footer-link:hover {
+  color: hsl(var(--primary) / 0.92);
+  text-decoration-color: hsl(var(--primary) / 0.5);
+}
+
+/* Modal */
+.modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 50;
-  width: 100%;
-  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.modal-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 20px;
+  border: 1px solid hsl(var(--primary) / 0.12);
+  background-color: hsl(var(--background));
+  padding: 16px 12px 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transform: translateY(6px) scale(0.98);
+  transition: transform 180ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.modal-backdrop[data-open="true"] .modal-panel {
+  transform: translateY(0) scale(1);
 }
