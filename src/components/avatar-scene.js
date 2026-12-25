@@ -5,54 +5,6 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /**
- * Fallback sculpted portrait relief until public/models/head.glb is provided.
- */
-function createSculptedRelief(texture, { width, height, depth = 0.28, curve = 0.34, seed = 0 }) {
-  const geo = new THREE.PlaneGeometry(width, height, 40, 48);
-  const pos = geo.attributes.position;
-
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    const y = pos.getY(i);
-    const nx = x / (width * 0.5);
-    const ny = y / (height * 0.5);
-
-    const angle = nx * curve;
-    const radius = width * 1.15;
-    const wrappedX = Math.sin(angle) * radius;
-    const wrappedZ = (Math.cos(angle) - 1) * radius;
-
-    const headDist = Math.hypot(nx * 1.15, (ny - 0.16) * 1.05);
-    const headBulge = Math.max(0, 1 - headDist * headDist) * depth;
-
-    const noseDist = Math.hypot(nx * 4.2, (ny - 0.12) * 3.4);
-    const noseBulge = Math.max(0, 1 - noseDist * noseDist) * (depth * 0.38);
-
-    const chestDist = Math.hypot(nx * 0.9, (ny + 0.68) * 1.45);
-    const chestBulge = Math.max(0, 1 - chestDist * chestDist) * (depth * 0.55);
-
-    const scanNoise =
-      (Math.sin(nx * 13.7 + ny * 9.3 + seed) * 0.5 +
-        Math.cos(nx * 23.1 - ny * 17.4 + seed * 1.7) * 0.5) *
-      0.014;
-
-    pos.setXYZ(i, wrappedX, y, wrappedZ + headBulge + noseBulge + chestBulge + scanNoise);
-  }
-
-  geo.computeVertexNormals();
-
-  const mat = new THREE.MeshBasicMaterial({
-    map: texture,
-    transparent: false,
-    alphaTest: 0.45,
-    side: THREE.FrontSide,
-    depthWrite: true,
-  });
-
-  return new THREE.Mesh(geo, mat);
-}
-
-/**
  * Normalizes any loaded GLTF/GLB/OBJ model so its scaled center sits cleanly at (0,0,0)
  * and its max dimension equals targetSize.
  */
@@ -202,7 +154,6 @@ export function mountAvatarScene(container) {
   headGroup.position.y = -0.06;
   stage.add(headGroup);
 
-  // Fallback photo prism until public/models/head.glb is dropped in
   const texLoader = new THREE.TextureLoader();
   const loadTex = (path) => {
     const tex = texLoader.load(path);
@@ -210,45 +161,6 @@ export function mountAvatarScene(container) {
     tex.anisotropy = 4;
     return tex;
   };
-
-  const fallbackPrism = new THREE.Group();
-  const prismR = 0.48;
-
-  const frontMesh = createSculptedRelief(loadTex('avatar/front.png'), {
-    width: 1.44,
-    height: 1.72,
-    depth: 0.28,
-    curve: 0.34,
-    seed: 1.1,
-  });
-  frontMesh.position.set(0, 0, prismR);
-  fallbackPrism.add(frontMesh);
-
-  const rightAngle = (Math.PI * 2) / 3;
-  const rightMesh = createSculptedRelief(loadTex('avatar/right.png'), {
-    width: 1.24,
-    height: 1.72,
-    depth: 0.24,
-    curve: 0.3,
-    seed: 2.7,
-  });
-  rightMesh.rotation.y = rightAngle;
-  rightMesh.position.set(Math.sin(rightAngle) * prismR, 0, Math.cos(rightAngle) * prismR);
-  fallbackPrism.add(rightMesh);
-
-  const leftAngle = -(Math.PI * 2) / 3;
-  const leftMesh = createSculptedRelief(loadTex('avatar/left.png'), {
-    width: 1.44,
-    height: 1.7,
-    depth: 0.24,
-    curve: 0.3,
-    seed: 4.3,
-  });
-  leftMesh.rotation.y = leftAngle;
-  leftMesh.position.set(Math.sin(leftAngle) * prismR, 0, Math.cos(leftAngle) * prismR);
-  fallbackPrism.add(leftMesh);
-
-  headGroup.add(fallbackPrism);
 
   // Auto-load real 3D head scan (OBJ + texture) and realistic orbiting GLBs
   const gltfLoader = new GLTFLoader();
@@ -271,8 +183,6 @@ export function mountAvatarScene(container) {
           child.material = scanMat;
         }
       });
-
-      headGroup.remove(fallbackPrism);
 
       const headA = normalizeModel(obj, 2.0);
       headA.position.set(-0.34, 0.0, -0.02);
