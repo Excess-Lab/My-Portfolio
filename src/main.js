@@ -4,8 +4,26 @@ import { mountAvatarScene } from './components/avatar-scene.js';
 import { attachLiquidMetal } from './lib/metal.js';
 
 const ICONS = {
-  sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
-  moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+  themeToggle: `<svg class="theme-glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <defs>
+      <mask id="theme-eclipse-mask">
+        <rect width="24" height="24" fill="white" />
+        <circle class="eclipse-cut" cx="12" cy="12" r="5.2" fill="black" />
+      </mask>
+    </defs>
+    <g class="eclipse-rays" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <line x1="12" y1="2.2" x2="12" y2="4.4" />
+      <line x1="12" y1="19.6" x2="12" y2="21.8" />
+      <line x1="2.2" y1="12" x2="4.4" y2="12" />
+      <line x1="19.6" y1="12" x2="21.8" y2="12" />
+      <line x1="5.1" y1="5.1" x2="6.6" y2="6.6" />
+      <line x1="17.4" y1="17.4" x2="18.9" y2="18.9" />
+      <line x1="18.9" y1="5.1" x2="17.4" y2="6.6" />
+      <line x1="6.6" y1="17.4" x2="5.1" y2="18.9" />
+    </g>
+    <circle class="eclipse-core" cx="12" cy="12" r="5.5" fill="currentColor" mask="url(#theme-eclipse-mask)" />
+    <path class="eclipse-spark" d="M18.2 4.6L18.7 6.1L20.2 6.6L18.7 7.1L18.2 8.6L17.7 7.1L16.2 6.6L17.7 6.1Z" fill="currentColor" />
+  </svg>`,
   close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
   mail: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
   check: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
@@ -45,7 +63,6 @@ function syncThemeButton() {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
   const isDark = getTheme() === 'dark';
-  btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
   btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
   btn.setAttribute('title', isDark ? 'Light theme' : 'Dark theme');
 }
@@ -292,7 +309,9 @@ function renderApp() {
           id="theme-toggle"
           class="icon-btn absolute right-0 top-0 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px]"
           aria-label="Toggle theme"
-        ></button>
+        >
+          ${ICONS.themeToggle}
+        </button>
       </header>
 
       <!-- Products in a single horizontal row -->

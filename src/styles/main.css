@@ -177,12 +177,69 @@ html.light .btn-metal {
   border: 1px solid hsl(var(--primary) / 0.12);
   color: hsl(var(--primary) / 0.85);
   background-color: transparent;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 180ms ease;
 }
 
 .icon-btn:hover {
   background-color: hsl(var(--primary) / 0.06);
   border-color: hsl(var(--primary) / 0.2);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.theme-glyph {
+  overflow: visible;
+}
+
+.eclipse-core,
+.eclipse-cut,
+.eclipse-rays,
+.eclipse-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark theme shows solar orb (click to switch to light) */
+html.dark .eclipse-core {
+  transform: scale(0.82);
+}
+
+html.dark .eclipse-cut {
+  transform: translate(10px, -10px) scale(0.4);
+}
+
+html.dark .eclipse-rays {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+html.dark .eclipse-spark {
+  opacity: 0;
+  transform: scale(0.2) rotate(-45deg);
+}
+
+/* Light theme shows eclipse crescent + spark (click to switch to dark) */
+html.light .eclipse-core {
+  transform: scale(1.22);
+}
+
+html.light .eclipse-cut {
+  transform: translate(3.6px, -2.8px) scale(0.95);
+}
+
+html.light .eclipse-rays {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.45);
+}
+
+html.light .eclipse-spark {
+  opacity: 0.9;
+  transform: scale(1) rotate(0deg);
 }
 
 .photo-frame {
