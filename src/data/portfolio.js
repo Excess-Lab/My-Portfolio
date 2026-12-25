@@ -86,6 +86,7 @@ export const CONTACTS = {
   email: 'kabanov.makap@ya.ru',
   links: [
     { id: 'telegram', label: 'Telegram', handle: '@KabanovMakap', url: 'https://t.me/KabanovMakap' },
+    { id: 'github', label: 'GitHub', handle: '@sharyzadizain', url: 'https://github.com/sharyzadizain' },
     { id: 'tj', label: 'T—J', handle: 't-j.ru', url: 'https://t-j.ru/user3342414/#article' },
     { id: 'vc', label: 'vc.ru', handle: 'vc.ru', url: 'https://vc.ru/id6031405' },
   ],
