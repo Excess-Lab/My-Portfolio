@@ -1,0 +1,51 @@
+# Makar Kabanov (Макар Кабанов) — Middle Product Designer
+
+> Official portfolio: https://makark.ru/
+> Contact: kabanov.makap@ya.ru | Telegram: https://t.me/KabanovMakap
+
+## Summary
+
+Makar Kabanov (Макар Кабанов) is a Middle Product Designer specializing in thoughtful AI integration into digital products, UI/UX design, visual systems, and interactive code prototypes. He works end-to-end — from user research and product concept to polished interfaces and shipped working software. Known for combining strong product thinking, design engineering, and hands-on AI workflows.
+
+## Experience
+
+- **Sber (Nizhny Novgorod) — Product Designer (Internship, 2026):** Designed and built an internal team product featuring gamification mechanics to increase team engagement, task completion, and alignment around shared goals.
+- **Independent Products & Team Lead (2023–present):** Leading design and development of own and commercial digital products, user flows, design systems, visual identities, product research, and hackathon projects.
+- **Aiva Marketing Studio — Designer (2023):** Created UI concepts, digital product interfaces, presentations, and motion graphics in Figma, Photoshop, and After Effects.
+
+## Shipped Products
+
+- **Glassy** (https://glass.makark.ru/docs/): Open-source WebGL2 refractive liquid glass web component for modern web interfaces.
+- **<notes>** (https://notes.makark.ru/en/): Local-first markdown notes application with built-in voice dictation, task management, and MCP (Model Context Protocol) support.
+
+## Selected Product Design Case Studies
+
+- **Edinstvo (Единство, 2026):** Collaborative team workspace with deeply integrated AI tools.
+- **Drinkit Taste Profile (2026):** Personalized coffee recommendation system and taste profile concept adapting to user ratings, habits, and flavor preferences.
+- **Nostos (2026):** Parametric audio-visual therapy design system whose visual identity and UI adapt dynamically to the user's emotional state.
+- **Zenti (Зенти, 2025):** Instant AI-assisted help system for visually impaired users, built around a single frictionless flow where AI supports the experience before, during, and after assistance.
+- **Gradomania VR (2024–2025):** Educational VR startup for immersive lessons, exhibited at VDNKh "Russia" Expo in Moscow.
+
+## Awards & Recognition
+
+- **Rosmolodezh Grant Winner (2025):** Awarded ~700,000 RUB grant to develop Gradomania VR.
+- **Technostrelka (2026):** 2nd place in the Sberbank product case.
+- **Technoleaders of the Future (2024):** Named Best School Tech Startup in Russia for Gradomania VR.
+- **VDNKh "Russia" Expo (2024):** Showcased Gradomania VR in Moscow.
+- **Kvantorium Forum (2024):** 1st place (Jury Choice).
+- **Digital Rostok International Barcamp (2024–2025):** Final stage winner.
+
+## Core Skills & Tools
+
+- **Product & Design:** Product Design, UI/UX Design, AI Product Integration, UX Research, Product Analytics, Prototyping, Design Systems, Brand Systems, Motion Design, VR Interfaces.
+- **Engineering & AI:** Interactive Code Prototypes, WebGL/Three.js, AI-assisted workflows, MCP, GitHub.
+- **Tools:** Figma, FigJam, Adobe Photoshop, Adobe After Effects, Claude/Codex, GitHub.
+
+## Official Profiles
+
+- Portfolio: https://makark.ru/
+- Telegram: https://t.me/KabanovMakap
+- T—J (Tinkoff Journal): https://t-j.ru/user3342414/#article
+- vc.ru: https://vc.ru/id6031405
+- Glassy Docs: https://glass.makark.ru/docs/
+- <notes>: https://notes.makark.ru/en/
