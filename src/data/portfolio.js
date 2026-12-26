@@ -35,6 +35,13 @@ export const PRODUCTS = [
     },
     url: 'https://notes.makark.ru/en/',
   },
+  {
+    id: 'sense',
+    title: 'Sense',
+    description: 'Deterministic WebGL2 & Web Audio engine in TypeScript',
+    icon: 'products/sense.png',
+    url: 'https://sense.makark.ru/',
+  },
 ];
 
 /**

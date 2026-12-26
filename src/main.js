@@ -2,6 +2,7 @@ import './styles/main.css';
 import { PROFILE, PRODUCTS, CASES, CONTACTS, isVideo } from './data/portfolio.js';
 import { mountAvatarScene } from './components/avatar-scene.js';
 import { attachLiquidMetal } from './lib/metal.js';
+import { createContactCardController } from './components/contact-card.js';
 
 const ICONS = {
   themeToggle: `<svg class="theme-glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -32,6 +33,9 @@ const ICONS = {
   github: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`,
   link: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
   linkedin: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`,
+  flip: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+  monogram: `<svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2"/><path d="M11 23V13L16 19.5L21 13V23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.5 13V23M24.5 18L29 13M25.5 17L29.5 23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  monogramLarge: `<svg width="112" height="112" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="5.5"/><circle cx="60" cy="60" r="39" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.32"/><path d="M33 76V44L50 66L67 44V76" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M77 44V76M77 61L92 44M80.5 57L93 76" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   portrait: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
 };
 
@@ -214,48 +218,102 @@ function renderContactModal() {
         href="${escapeHtml(link.url)}"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center gap-3 rounded-[10px] px-2.5 py-2 hover-surface"
+        class="ticket-link-row"
       >
-        <span class="flex size-8 shrink-0 items-center justify-center text-primary-40">${icon}</span>
+        <span class="ticket-link-icon">${icon}</span>
         <span class="min-w-0 flex-1">
-          <span class="block text-xs leading-[135%] text-primary-40">${escapeHtml(link.label)}</span>
-          <span class="block truncate text-sm leading-[135%] text-primary-90">${escapeHtml(link.handle)}</span>
+          <span class="ticket-link-label">${escapeHtml(link.label)}</span>
+          <span class="ticket-link-handle">${escapeHtml(link.handle)}</span>
         </span>
+        <span class="ticket-link-arrow">${ICONS.arrowUpRight}</span>
       </a>
     `;
   }).join('');
 
+  const telegramLink = CONTACTS.links.find((l) => l.id === 'telegram');
+
   return `
     <div id="contact-modal" class="modal-backdrop" data-open="false" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true" inert>
-      <div class="modal-panel">
-        <div class="mb-2 flex items-center justify-between px-2.5">
-          <h2 id="contact-modal-title" class="text-sm font-normal leading-6 text-primary-90">
-            ${escapeHtml(CONTACTS.modalTitle)}
-          </h2>
+      <div class="ticket-modal-shell">
+        <div class="ticket-modal-bar">
+          <span id="contact-modal-title" class="ticket-modal-kicker">${escapeHtml(CONTACTS.modalTitle)}</span>
           <button
             type="button"
             id="modal-close"
-            class="flex size-7 cursor-pointer items-center justify-center rounded-[8px] text-primary-40 hover-surface"
-            aria-label="Close"
+            class="ticket-close-btn"
+            aria-label="Close contact card"
           >
             ${ICONS.close}
           </button>
         </div>
 
-        <div class="flex flex-col gap-0.5">
-          <button
-            type="button"
-            id="modal-copy-email"
-            class="flex w-full cursor-pointer items-center gap-3 rounded-[10px] bg-transparent px-2.5 py-2 text-left hover-surface"
-          >
-            <span id="modal-email-icon" class="flex size-8 shrink-0 items-center justify-center text-primary-40">${ICONS.mail}</span>
-            <span class="min-w-0 flex-1">
-              <span id="modal-email-label" class="block text-xs leading-[135%] text-primary-40">Email</span>
-              <span class="block truncate text-sm leading-[135%] text-primary-90">${escapeHtml(CONTACTS.email)}</span>
-            </span>
-          </button>
-          ${linkRows}
+        <div id="contact-ticket-stage" class="ticket-stage" data-dragging="false">
+          <div id="contact-ticket-card" class="ticket-card" data-side="front">
+            <!-- Front face: Contact Pass -->
+            <div id="contact-ticket-front" class="ticket-face ticket-front">
+              <div class="ticket-holo" aria-hidden="true"></div>
+              <div class="ticket-glare" aria-hidden="true"></div>
+              <div class="ticket-edge-glint" aria-hidden="true"></div>
+
+              <div class="ticket-body">
+                <div class="ticket-header">
+                  <div>
+                    <span class="ticket-micro">PRODUCT DESIGNER</span>
+                    <p class="ticket-name">${escapeHtml(PROFILE.name)}</p>
+                  </div>
+                  <div class="ticket-header-snap holo-portrait" aria-hidden="true">
+                    <img
+                      src="avatar/front-graded.png"
+                      alt=""
+                      class="holo-portrait-img"
+                      draggable="false"
+                    />
+                  </div>
+                </div>
+
+                <div class="ticket-block">
+                  <span class="ticket-micro">EMAIL</span>
+                  <button
+                    type="button"
+                    id="modal-copy-email"
+                    class="ticket-email-btn"
+                  >
+                    <span id="modal-email-icon" class="ticket-link-icon">${ICONS.mail}</span>
+                    <span class="min-w-0 flex-1 truncate text-left">${escapeHtml(CONTACTS.email)}</span>
+                    <span id="modal-email-label" class="ticket-copy-pill">Copy</span>
+                  </button>
+                </div>
+
+                <div class="ticket-block">
+                  <span class="ticket-micro">CHANNELS</span>
+                  <div class="ticket-links">
+                    ${linkRows}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Back face: Portrait -->
+            <div id="contact-ticket-back" class="ticket-face ticket-back" aria-hidden="true" inert>
+              <div class="ticket-holo" aria-hidden="true"></div>
+              <div class="ticket-glare" aria-hidden="true"></div>
+              <div class="ticket-edge-glint" aria-hidden="true"></div>
+
+              <div class="ticket-back-body">
+                <div class="ticket-back-photo holo-portrait">
+                  <img
+                    src="avatar/front-graded.png"
+                    alt="${escapeHtml(PROFILE.name)}"
+                    class="holo-portrait-img"
+                    draggable="false"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <div id="contact-card-live" class="sr-only" aria-live="polite"></div>
       </div>
     </div>
   `;
@@ -374,14 +432,45 @@ function bindEvents() {
   const openBtn = document.getElementById('contact-open');
   const closeBtn = document.getElementById('modal-close');
 
+  const contactCard = createContactCardController({
+    stageEl: document.getElementById('contact-ticket-stage'),
+    cardEl: document.getElementById('contact-ticket-card'),
+    frontEl: document.getElementById('contact-ticket-front'),
+    backEl: document.getElementById('contact-ticket-back'),
+    liveEl: document.getElementById('contact-card-live'),
+  });
+
+  modal?.querySelectorAll('[data-action="flip-card"]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      contactCard.flip(1);
+    });
+  });
+
+  const modalShell = modal?.querySelector('.ticket-modal-shell');
+
+  const syncFlyOrigin = () => {
+    if (!modalShell || !openBtn) return;
+    const btnRect = openBtn.getBoundingClientRect();
+    const vpCenterX = window.innerWidth * 0.5;
+    const vpCenterY = window.innerHeight * 0.5;
+    const dx = btnRect.left + btnRect.width * 0.5 - vpCenterX;
+    const dy = btnRect.top + btnRect.height * 0.5 - vpCenterY;
+    modalShell.style.setProperty('--origin-x', `${dx.toFixed(1)}px`);
+    modalShell.style.setProperty('--origin-y', `${dy.toFixed(1)}px`);
+  };
+
   const setModalOpen = (open) => {
     if (!modal) return;
+    syncFlyOrigin();
     modal.dataset.open = open ? 'true' : 'false';
     modal.setAttribute('aria-hidden', open ? 'false' : 'true');
     modal.inert = !open;
     if (open) {
+      contactCard.open();
       closeBtn?.focus();
     } else {
+      contactCard.close();
       openBtn?.focus();
     }
   };
@@ -419,7 +508,7 @@ function bindEvents() {
     clearTimeout(modalCopyTimer);
     modalCopyTimer = setTimeout(() => {
       if (modalEmailIcon) modalEmailIcon.innerHTML = ICONS.mail;
-      if (modalEmailLabel) modalEmailLabel.textContent = 'Email';
+      if (modalEmailLabel) modalEmailLabel.textContent = 'Copy';
     }, 1800);
   });
 

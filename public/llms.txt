@@ -8,6 +8,7 @@ Makar Kabanov works end-to-end from user research and product concept to polishe
 
 - [Glassy](https://glass.makark.ru/docs/): Open-source WebGL2 refractive liquid glass web component for modern web interfaces.
 - [<notes>](https://notes.makark.ru/en/): Local-first markdown notes application with built-in voice dictation, task management, and MCP integration.
+- [Sense](https://sense.makark.ru/): Deterministic client-side WebGL2 & Web Audio audiovisual engine in strict TypeScript.
 
 ## Profiles & Contact
 
