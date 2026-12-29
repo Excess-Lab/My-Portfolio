@@ -466,6 +466,8 @@ function bindEvents() {
     modal.dataset.open = open ? 'true' : 'false';
     modal.setAttribute('aria-hidden', open ? 'false' : 'true');
     modal.inert = !open;
+    document.body.dataset.modalOpen = open ? 'true' : 'false';
+    document.body.style.overflow = open ? 'hidden' : '';
     if (open) {
       contactCard.open();
       closeBtn?.focus();

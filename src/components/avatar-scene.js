@@ -127,7 +127,8 @@ export function mountAvatarScene(container) {
   }
   renderer.setClearColor(0x000000, 0);
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -369,7 +370,7 @@ export function mountAvatarScene(container) {
 
   const animate = (now) => {
     rafId = requestAnimationFrame(animate);
-    if (!visible) {
+    if (!visible || document.body.dataset.modalOpen === 'true') {
       lastNow = now;
       return;
     }

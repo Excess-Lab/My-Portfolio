@@ -1,14 +1,17 @@
 /**
  * Interactive 3D Spin Contact Card.
- * Smooth intro spin so 3D interactivity is self-evident without hint text;
- * responsive pointer/touch drag with real momentum (never awkwardly snaps back);
- * keyboard flip (ArrowLeft / ArrowRight / F), reduced motion, and cancellation.
+ * Tuned for both desktop and mobile (iOS Safari / Android Chrome):
+ * - Higher touch drag threshold so finger taps on links/email never get swallowed
+ * - Smooth 360° intro spin + free momentum spin that never snaps backward
+ * - Explicit Safari-safe Z separation & face visibility sync
+ * - Keyboard flip (ArrowLeft / ArrowRight / F), cancellation, and reduced motion
  */
 
-const DRAG_THRESHOLD_PX = 5;
+const MOUSE_DRAG_THRESHOLD_PX = 5;
+const TOUCH_DRAG_THRESHOLD_PX = 11;
 const DRAG_SENSITIVITY_Y = 0.95; // deg per px
-const DRAG_SENSITIVITY_X = 0.12; // deg per px
-const MAX_TILT_X = 12;
+const DRAG_SENSITIVITY_X = 0.1; // deg per px
+const MAX_TILT_X = 11;
 const HOVER_TILT_Y = 5;
 const HOVER_TILT_X = 4;
 
@@ -49,6 +52,8 @@ export function createContactCardController({
 
   // Active pointer tracking
   let activePointerId = null;
+  let activePointerType = 'mouse';
+  let startedOnInteractive = false;
   let pointerStartX = 0;
   let pointerStartY = 0;
   let dragStartRotY = 0;
@@ -126,23 +131,28 @@ export function createContactCardController({
     }
 
     if (isDragging) {
+      const liveSide = normalizeFaceAngle(rotY);
+      if (liveSide !== committedSide) {
+        commitSide(liveSide, { announce: false });
+      }
       applyVisuals();
       rafId = requestAnimationFrame(tick);
       return;
     }
 
-    // Free momentum spin first, then smooth spring settle to targetY
     if (Math.abs(velY) > 0.6) {
       rotY += velY;
       velY *= 0.94;
-      // Keep projecting target forward in the direction of spin (never reverse!)
       const dir = Math.sign(velY);
       const projected = rotY + velY * 8;
-      targetY = dir > 0 ? Math.ceil((projected - 55) / 180) * 180 : Math.floor((projected + 55) / 180) * 180;
+      targetY =
+        dir > 0
+          ? Math.ceil((projected - 55) / 180) * 180
+          : Math.floor((projected + 55) / 180) * 180;
     } else {
       velY = 0;
       const diffY = targetY - rotY;
-      rotY += diffY * 0.13;
+      rotY += diffY * 0.14;
       if (Math.abs(diffY) < 0.08) rotY = targetY;
     }
 
@@ -187,6 +197,7 @@ export function createContactCardController({
       } catch (_) {}
     }
     activePointerId = null;
+    startedOnInteractive = false;
     if (isDragging) {
       isDragging = false;
       stageEl.dataset.dragging = 'false';
@@ -228,6 +239,8 @@ export function createContactCardController({
     if (e.pointerType === 'mouse' && e.button !== 0) return;
 
     activePointerId = e.pointerId;
+    activePointerType = e.pointerType || 'mouse';
+    startedOnInteractive = Boolean(e.target?.closest?.('a, button'));
     pointerStartX = e.clientX;
     pointerStartY = e.clientY;
     dragStartRotY = rotY;
@@ -241,7 +254,6 @@ export function createContactCardController({
   const onPointerMove = (e) => {
     if (!isOpen || reducedMotion) return;
 
-    // Only apply subtle passive hover tilt when completely settled at rest
     if (activePointerId === null) {
       if (e.pointerType !== 'mouse' || isSettling || Math.abs(velY) > 0.1) return;
       const rect = stageEl.getBoundingClientRect();
@@ -262,7 +274,17 @@ export function createContactCardController({
     const totalDy = e.clientY - pointerStartY;
 
     if (!isDragging) {
-      if (Math.hypot(totalDx, totalDy) < DRAG_THRESHOLD_PX) return;
+      const threshold =
+        activePointerType === 'touch'
+          ? startedOnInteractive
+            ? TOUCH_DRAG_THRESHOLD_PX + 4
+            : TOUCH_DRAG_THRESHOLD_PX
+          : MOUSE_DRAG_THRESHOLD_PX;
+      if (Math.hypot(totalDx, totalDy) < threshold) return;
+      // On interactive links on touch, require mostly horizontal intent to spin
+      if (activePointerType === 'touch' && startedOnInteractive && Math.abs(totalDx) < Math.abs(totalDy)) {
+        return;
+      }
       isDragging = true;
       hovering = false;
       isSettling = false;
@@ -279,7 +301,6 @@ export function createContactCardController({
 
     rotY += dx * DRAG_SENSITIVITY_Y;
     rotX = Math.max(-MAX_TILT_X, Math.min(MAX_TILT_X, rotX - dy * DRAG_SENSITIVITY_X));
-    // Smooth EMA of angular velocity so release momentum feels weighty and natural
     const instVel = Math.max(-34, Math.min(34, dx * DRAG_SENSITIVITY_Y * (16 / dt)));
     velY = velY * 0.45 + instVel * 0.55;
 
@@ -301,16 +322,16 @@ export function createContactCardController({
     } catch (_) {}
 
     activePointerId = null;
+    startedOnInteractive = false;
     isDragging = false;
     stageEl.dataset.dragging = 'false';
 
     if (wasDragging) {
-      suppressClickUntil = performance.now() + 120;
+      suppressClickUntil = performance.now() + 140;
       isSettling = true;
       const totalDeltaY = rotY - dragStartRotY;
       const startSlot = Math.round(dragStartRotY / 180) * 180;
 
-      // Commit forward in the drag direction once user turns >= 32° or flicks
       if (Math.abs(velY) > 1.8) {
         const dir = Math.sign(velY);
         const projected = rotY + velY * 9;
@@ -353,6 +374,13 @@ export function createContactCardController({
     }
   };
 
+  // Prevent iOS Safari rubber-band scrolling while dragging the card
+  const onTouchMove = (e) => {
+    if (isDragging && e.cancelable) {
+      e.preventDefault();
+    }
+  };
+
   const onKeyDown = (e) => {
     if (!isOpen) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -391,6 +419,7 @@ export function createContactCardController({
   stageEl.addEventListener('pointercancel', onPointerCancel);
   stageEl.addEventListener('lostpointercapture', onPointerCancel);
   stageEl.addEventListener('pointerleave', onPointerLeave);
+  stageEl.addEventListener('touchmove', onTouchMove, { passive: false });
   stageEl.addEventListener('click', onClickCapture, true);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('blur', onWindowBlur);
@@ -414,7 +443,6 @@ export function createContactCardController({
         velY = 0;
         applyVisuals();
       } else {
-        // Full 360° intro spin on open so 3D rotation is immediately self-evident
         isSettling = true;
         rotY = -360;
         rotX = 6;
@@ -450,6 +478,7 @@ export function createContactCardController({
       stageEl.removeEventListener('pointercancel', onPointerCancel);
       stageEl.removeEventListener('lostpointercapture', onPointerCancel);
       stageEl.removeEventListener('pointerleave', onPointerLeave);
+      stageEl.removeEventListener('touchmove', onTouchMove);
       stageEl.removeEventListener('click', onClickCapture, true);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('blur', onWindowBlur);

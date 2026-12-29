@@ -217,6 +217,7 @@ export function attachLiquidMetal(el, { radius = 10 } = {}) {
       return;
     }
     requestAnimationFrame(tick);
+    if (document.body.dataset.modalOpen === 'true') return;
     if (now - lastDraw < 32) return;
     lastDraw = now;
     drawFrame(now);
